@@ -1,0 +1,240 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Critical CSS - Above the fold optimization */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Reduce motion for accessibility */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  body {
+    @apply font-opensans text-gray-700 bg-white;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-oswald font-semibold text-primary;
+  }
+
+  a {
+    @apply font-oswald transition-colors duration-300;
+  }
+
+  p {
+    @apply font-opensans leading-relaxed;
+  }
+
+  strong {
+    @apply font-semibold text-primary;
+  }
+
+  /* Optimize images */
+  img {
+    content-visibility: auto;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 bg-accent text-white font-oswald font-medium rounded-lg 
+           hover:bg-accent-600 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3 bg-primary text-white font-oswald font-medium rounded-lg 
+           hover:bg-primary-600 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-6 py-3 border-2 border-primary text-primary font-oswald font-medium rounded-lg 
+           hover:bg-primary hover:text-white transform hover:scale-105 transition-all duration-300;
+  }
+
+  .btn-whatsapp {
+    @apply inline-flex items-center justify-center px-6 py-3 bg-green-500 text-white font-oswald font-medium rounded-lg 
+           hover:bg-green-600 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl lg:text-5xl font-oswald font-bold text-primary mb-4;
+  }
+
+  .section-subtitle {
+    @apply text-lg md:text-xl text-secondary font-opensans mb-8;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden;
+  }
+
+  .card-hover {
+    @apply transform hover:-translate-y-2 transition-all duration-300;
+  }
+
+  .gradient-overlay {
+    @apply absolute inset-0 bg-gradient-to-r from-primary/90 to-primary/70;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary to-cream bg-clip-text text-transparent;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .parallax-bg {
+    @apply bg-fixed bg-cover bg-center bg-no-repeat relative;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent 
+           transition-all duration-300 font-opensans;
+  }
+
+  .floating-label {
+    @apply absolute left-4 top-3 text-gray-500 transition-all duration-300 pointer-events-none
+           peer-focus:-top-2 peer-focus:left-2 peer-focus:text-xs peer-focus:text-primary peer-focus:bg-white peer-focus:px-1;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .animate-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animate-delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .animate-delay-400 {
+    animation-delay: 400ms;
+  }
+
+  .animate-delay-500 {
+    animation-delay: 500ms;
+  }
+
+  .backdrop-blur-custom {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    /* GPU acceleration for blur */
+    will-change: backdrop-filter;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Parallax effect - optimized for mobile */
+  .parallax {
+    background-attachment: scroll; /* Changed from fixed for mobile performance */
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+  
+  @media (min-width: 1024px) {
+    .parallax {
+      background-attachment: fixed;
+    }
+  }
+
+  /* Glass effect - GPU optimized */
+  .glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    will-change: backdrop-filter;
+  }
+
+  /* Gradient borders */
+  .gradient-border {
+    position: relative;
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(135deg, #4e5b7f, #0b8abf) border-box;
+    border: 2px solid transparent;
+  }
+
+  /* GPU acceleration for animations */
+  .animate-float,
+  .animate-bounce,
+  .animate-pulse {
+    will-change: transform;
+    transform: translateZ(0);
+  }
+
+  /* Content visibility for off-screen sections */
+  section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 500px;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4e5b7f;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a435c;
+}
+
+/* Selection color */
+::selection {
+  background: #4e5b7f;
+  color: white;
+}
+
+/* Focus visible styles for accessibility */
+:focus-visible {
+  outline: 2px solid #4e5b7f;
+  outline-offset: 2px;
+}
+
+/* Smooth transitions for all interactive elements */
+button, a, input, textarea, select {
+  transition: all 0.3s ease;
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

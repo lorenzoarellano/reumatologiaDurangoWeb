@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://reumatologiadurango.com/</loc>
+    <lastmod>2025-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://reumatologiadurango.com/hero.webp</image:loc>
+      <image:caption>Dr. Edgar Hernández Vargas - Reumatólogo especialista en Durango</image:caption>
+      <image:title>Dr. Edgar Hernández Vargas Reumatólogo</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://reumatologiadurango.com/logo.webp</image:loc>
+      <image:caption>Logo Dr. Edgar Hernández Vargas Reumatología</image:caption>
+      <image:title>Logo Reumatología Durango</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://reumatologiadurango.com/social-share-cover.jpg</image:loc>
+      <image:caption>Dr. Edgar Hernández Vargas - Reumatólogo en Durango, México</image:caption>
+      <image:title>Reumatólogo Durango</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://reumatologiadurango.com/#acerca</loc>
+    <lastmod>2025-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://reumatologiadurango.com/#servicios</loc>
+    <lastmod>2025-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://reumatologiadurango.com/#testimonios</loc>
+    <lastmod>2025-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://reumatologiadurango.com/#faq</loc>
+    <lastmod>2025-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://reumatologiadurango.com/#contacto</loc>
+    <lastmod>2025-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+</urlset>
